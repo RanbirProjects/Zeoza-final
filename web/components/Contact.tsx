@@ -73,7 +73,7 @@ export default function Contact() {
               {FIELDS.map(([k, label, type, auto]) => (
                 <div key={k}><div className="field"><input {...aria(k)} type={type} autoComplete={auto} placeholder=" " value={data[k]} onChange={(e) => set(k, e.target.value)} /><label htmlFor={k}>{label}</label></div>{err(k)}</div>
               ))}
-              <div className="sm:col-span-2"><div className="field"><select {...aria("service")} maxLength={undefined} value={data.service} onChange={(e) => set("service", e.target.value)}><option value="" disabled>Select a service</option>{SERVICES.map((s) => <option key={s}>{s}</option>)}</select><label htmlFor="service" className="raised">Service Interested In</label></div>{err("service")}</div>
+              <div className="sm:col-span-2"><div className="field"><select {...(({ maxLength: _omit, ...rest }) => rest)(aria("service"))} value={data.service} onChange={(e) => set("service", e.target.value)}><option value="" disabled>Select a service</option>{SERVICES.map((s) => <option key={s}>{s}</option>)}</select><label htmlFor="service" className="raised">Service Interested In</label></div>{err("service")}</div>
               <div className="sm:col-span-2"><div className="field"><textarea {...aria("message")} rows={4} placeholder=" " value={data.message} onChange={(e) => set("message", e.target.value)} /><label htmlFor="message">Message</label></div>{err("message")}</div>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <div className="sm:col-span-2">
